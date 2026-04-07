@@ -1,0 +1,68 @@
+{
+	"info": {
+		"_postman_id": "d04def13-ffdf-48ff-a01f-abcde1234567",
+		"name": "School Management API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Add School",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"ABC School\",\n  \"address\": \"Kolkata\",\n  \"latitude\": 22.5726,\n  \"longitude\": 88.3639\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/addSchool",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"addSchool"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2. List Schools",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/listSchools?latitude=22.5&longitude=88.4",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"listSchools"
+					],
+					"query": [
+						{
+							"key": "latitude",
+							"value": "22.5"
+						},
+						{
+							"key": "longitude",
+							"value": "88.4"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
