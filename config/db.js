@@ -1,25 +1,16 @@
-const mysql = require('mysql2/promise');
-require('dotenv').config();
+const mysql = require("mysql2/promise");
+require("dotenv").config();
 
-const pool = mysql.createPool({
-    host: process.env.DB_HOST || 'localhost',
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'school_management',
-    port: process.env.DB_PORT || 3306,
-    waitForConnections: true,
-    connectionLimit: 10,
-    queueLimit: 0
-});
+const pool = mysql.createPool(process.env.MYSQL_PUBLIC_URL);
 
 // Test connection
 pool.getConnection()
-    .then(connection => {
-        console.log('✅ Successfully connected to the MySQL database.');
-        connection.release();
-    })
-    .catch(err => {
-        console.error('❌ Database connection failed:', err.message);
-    });
+  .then((conn) => {
+    console.log("✅ Connected to Railway MySQL");
+    conn.release();
+  })
+  .catch((err) => {
+    console.error("❌ DB Error:", err.message);
+  });
 
 module.exports = pool;
